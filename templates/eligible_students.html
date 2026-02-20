@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eligible Students</title>
+</head>
+<body>
+
+<h2>Eligible Students for {{ company }}</h2>
+
+{% if eligible_students %}
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Branch</th>
+            <th>CGPA</th>
+            <th>Backlogs</th>
+        </tr>
+        {% for student in eligible_students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.branch }}</td>
+            <td>{{ student.cgpa }}</td>
+            <td>{{ student.backlogs }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No Eligible Students Found.</p>
+{% endif %}
+
+<br>
+<a href="/tpo_dashboard">Back to Dashboard</a>
+
+</body>
+</html>
